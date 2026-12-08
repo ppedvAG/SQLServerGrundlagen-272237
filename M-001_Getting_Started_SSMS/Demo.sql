@@ -26,8 +26,7 @@ GO
 -- Typischer Stolperstein:
 -- Wird USE Northwind nicht ausgeführt, laufen unqualifizierte Objektnamen möglicherweise gegen die falsche Datenbank.
 -- Lernpunkt: DB_NAME zeigt den aktuellen Datenbankkontext.
-SELECT
-    DB_NAME() AS AktuelleDatenbank;
+SELECT DB_NAME() AS AktuelleDatenbank;
 GO
 
 -- ------------------------------------------------------------
@@ -39,9 +38,7 @@ GO
 -- Typischer Stolperstein:
 -- @@VERSION kann sehr lang sein; das ist kein Fehler.
 -- Lernpunkt: Die Serverversion ist bei der Fehlersuche hilfreich.
-SELECT
-    @@SERVERNAME AS Servername,
-    @@VERSION AS Version;
+SELECT @@SERVERNAME AS Servername, @@VERSION AS Version;
 GO
 
 -- ------------------------------------------------------------
@@ -53,9 +50,7 @@ GO
 -- Typischer Stolperstein:
 -- TOP ohne ORDER BY liefert keine fachlich garantierte Auswahl.
 -- Lernpunkt: TOP begrenzt die Ergebnismenge.
-SELECT TOP (10)
-    CustomerID,
-    CompanyName
+SELECT TOP (10) CustomerID, CompanyName
 FROM dbo.Customers
 ORDER BY CompanyName;
 GO
