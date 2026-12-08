@@ -95,64 +95,81 @@ DROP PROCEDURE dbo.usp_Schulung_ProdukteAbPreis;
 GO
 
 
---Views = Sichten
+-- ------------------------------------------------------------
+-- Weitere Beispiele: Views
+-- ------------------------------------------------------------
+-- Eine View speichert eine Abfragedefinition und kann wie eine Tabelle
+-- abgefragt werden. Sie kann komplexe Abfragen vereinfachen und den Zugriff
+-- auf ausgewählte Spalten beschränken.
+--
+-- Pseudocode (kein ausführbares SQL):
+-- SELECT *
+-- FROM (SELECT Spalten FROM Tabelle) AS Abfrage;
 
-/* 
-Sichten bestehen aus einer! Abfrage
-
-Sichten enthalten keine Daten!!!
-Verhalten sich wie Tabellen: SELECT , JOIN, INS , UP , DEL
-
-komplexe Statements vereinfachen
-Aber auch wg Security. Sie können eig Rechte haben
-
-*/
-select * from (select ...) t
-
-
-CREATE or alter VIEW vVerkauf
-as
-SELECT Customers.CustomerID, Customers.CompanyName, Customers.ContactName, Customers.ContactTitle, Customers.City, Customers.Country, Orders.EmployeeID, Orders.OrderDate, Orders.Freight, Orders.ShipCity, Orders.ShipCountry, [Order Details].UnitPrice, [Order Details].Quantity, [Order Details].OrderID, 
-          [Order Details].ProductID, Employees.LastName, Employees.FirstName, Products.ProductName, Products.UnitsInStock
-    , ( [Order Details].UnitPrice*[Order Details].Quantity)  as Possumme
-    FROM   Customers INNER JOIN
-          Orders ON Customers.CustomerID = Orders.CustomerID INNER JOIN
-          Employees ON Orders.EmployeeID = Employees.EmployeeID INNER JOIN
-          [Order Details] ON Orders.OrderID = [Order Details].OrderID INNER JOIN
-          Products ON [Order Details].ProductID = Products.ProductID
+CREATE OR ALTER VIEW dbo.vVerkauf
+AS
+SELECT
+    c.CustomerID,
+    c.CompanyName,
+    c.ContactName,
+    c.ContactTitle,
+    c.City,
+    c.Country,
+    o.EmployeeID,
+    o.OrderDate,
+    o.Freight,
+    o.ShipCity,
+    o.ShipCountry,
+    od.UnitPrice,
+    od.Quantity,
+    od.OrderID,
+    od.ProductID,
+    e.LastName,
+    e.FirstName,
+    p.ProductName,
+    p.UnitsInStock,
+    od.UnitPrice * od.Quantity AS Possumme
+FROM dbo.Customers AS c
+INNER JOIN dbo.Orders AS o
+    ON c.CustomerID = o.CustomerID
+INNER JOIN dbo.Employees AS e
+    ON o.EmployeeID = e.EmployeeID
+INNER JOIN dbo.[Order Details] AS od
+    ON o.OrderID = od.OrderID
+INNER JOIN dbo.Products AS p
+    ON od.ProductID = p.ProductID;
 GO
 
-  Select * from vVerkauf
+SELECT *
+FROM dbo.vVerkauf;
+GO
 
+SELECT *
+FROM dbo.vVerkauf;
+GO
 
- select * from vVerkauf
+-- DISTINCT zeigt jedes Land einmal. Die View enthält Bestellpositionen,
+-- die Kundentabelle dagegen Kunden; die Anzahl der Zeilen unterscheidet sich.
+SELECT DISTINCT Country
+FROM dbo.vVerkauf;
+GO
 
- --Gib alle Länder der Kunden aus...
- 
- select distinct country from vVerkauf  --warum 2155 Zeilen, wo  in Customers nur 91 Kunden drin sind
-select distinct country from customers
+SELECT DISTINCT Country
+FROM dbo.Customers;
+GO
 
+SELECT
+    CompanyName,
+    ProductName
+FROM dbo.vVerkauf;
+GO
 
-select companyname, productname from vverkauf
+-- Eine bestehende View kann mit CREATE OR ALTER aktualisiert werden.
+-- Pseudocode (Platzhalter, kein ausführbares SQL):
+-- CREATE OR ALTER VIEW dbo.vBeispiel
+-- AS
+-- SELECT Spalten
+-- FROM dbo.Tabelle;
 
-
----Eine Sicht kann auch geändert werden
-
-CREATE VIEW vxy
-as
-select 
-
-ALTER VIEW vxy
-as
-select..
-
-
-CREATE OR ALTER VIEW vxy
-as 
-select 
-
-
-
---Löschen der Sicht
-
-DROP VIEW vxy
+-- View entfernen, wenn sie nicht mehr benötigt wird:
+-- DROP VIEW dbo.vVerkauf;
