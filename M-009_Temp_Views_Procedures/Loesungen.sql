@@ -42,6 +42,7 @@ GO
 -- CREATE OR ALTER erstellt die View,
 -- falls sie nicht vorhanden ist.
 -- Andernfalls wird die Definition aktualisiert.
+-- Die anschließende Bereinigung löscht auch eine zuvor vorhandene View.
 --
 -- CREATE VIEW muss in einem eigenen Batch stehen.
 
@@ -73,6 +74,7 @@ GO
 --
 -- SET NOCOUNT ON unterdrückt die Meldung
 -- über die Anzahl betroffener Zeilen.
+-- Eine vorhandene Prozedur gleichen Namens wird geändert und danach gelöscht.
 
 CREATE OR ALTER PROCEDURE dbo.usp_Uebung_Kunden
     @Land nvarchar(30)
@@ -122,6 +124,7 @@ GO
 -- ------------------------------------------------------------
 -- Die View stellt OrderID und CustomerID bereit.
 -- Die zugrunde liegende Tabelle bleibt unverändert.
+-- Eine vorhandene View gleichen Namens wird geändert und danach gelöscht.
 
 CREATE OR ALTER VIEW dbo.vw_Uebung_Bestellungen
 AS

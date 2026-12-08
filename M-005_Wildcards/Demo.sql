@@ -26,7 +26,8 @@ GO
 -- Typischer Stolperstein:
 -- Ob Groß- und Kleinschreibung unterschieden wird, hängt von der Collation ab.
 -- Lernpunkt: % steht für beliebig viele Zeichen.
-SELECT CompanyName
+SELECT
+    CompanyName
 FROM dbo.Customers
 WHERE CompanyName LIKE 'A%';
 GO
@@ -40,7 +41,8 @@ GO
 -- Typischer Stolperstein:
 -- Ein literaler Unterstrich muss maskiert oder als [_] geschrieben werden.
 -- Lernpunkt: _ steht für genau ein Zeichen.
-SELECT CustomerID
+SELECT
+    CustomerID
 FROM dbo.Customers
 WHERE CustomerID LIKE 'A____';
 GO
@@ -54,7 +56,8 @@ GO
 -- Typischer Stolperstein:
 -- Zeichenklassen sind SQL-Server-spezifisch und nicht in jedem DBMS gleich.
 -- Lernpunkt: Klammern definieren eine Zeichenklasse.
-SELECT CompanyName
+SELECT
+    CompanyName
 FROM dbo.Customers
 WHERE CompanyName LIKE '[A-C]%';
 GO
