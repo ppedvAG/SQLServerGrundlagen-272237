@@ -26,7 +26,9 @@ GO
 -- Typischer Stolperstein:
 -- NULL kann nie mit = NULL geprüft werden.
 -- Lernpunkt: Zeichenfolgen in einfachen Hochkommas.
-SELECT CompanyName, City
+SELECT
+    CompanyName,
+    City
 FROM dbo.Customers
 WHERE Country = 'Germany';
 GO
@@ -40,7 +42,9 @@ GO
 -- Typischer Stolperstein:
 -- Für halboffene Zeiträume sind >= Start und < Folgetag meist sicherer.
 -- Lernpunkt: BETWEEN schließt beide Grenzen ein.
-SELECT ProductName, UnitPrice
+SELECT
+    ProductName,
+    UnitPrice
 FROM dbo.Products
 WHERE UnitPrice BETWEEN 10 AND 30
 ORDER BY UnitPrice;
@@ -55,11 +59,14 @@ GO
 -- Typischer Stolperstein:
 -- NOT IN und NULL können überraschende Ergebnisse erzeugen.
 -- Lernpunkt: NULL wird mit IS NULL geprüft.
-SELECT OrderID, ShippedDate
+SELECT
+    OrderID,
+    ShippedDate
 FROM dbo.Orders
 WHERE ShippedDate IS NULL;
 
-SELECT CompanyName
+SELECT
+    CompanyName
 FROM dbo.Customers
 WHERE Country IN ('Germany', 'France');
 GO
@@ -195,28 +202,6 @@ GO
 SELECT *
 FROM dbo.[Summary of Sales by Quarter];
 GO
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
