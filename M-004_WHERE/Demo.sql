@@ -65,208 +65,136 @@ WHERE Country IN ('Germany', 'France');
 GO
 
 
-select * 
-from tabelle
-where 
-order by 
-
-
--- where filtert die DAtensätze , die der SQL Server 
---verarbeiten soll
-
-
--- INDIZES.. ohnbe diese wird es langasm.. Kann man im Plan sehen
-
-
-
---where
-	=
-	<
-	>
-	>=
-	<=
-	<> 	!=
-	between
-	in
-	like -- einzige, was Wildcards kennt
-
-
-	Wildcards: % steht für viele beliebige Zeichen .. auch 0
-
-
-
-
-
-
-	select * from orders 
-	where 
-		freight < 10
-   -- order by freight desc
-
-
-   --Alle Orders Datensätze mit freight > 500 
-
-   select * from orders where freight >=  500
-
-
-   --Wieviele Datensätze sind nicht 500 bei Freight
-
-   select * from orders where freight != 500
-
-
-
-   --like
-
-   select * from customers
-
-   -- % steht für beliebig viele Zeichen
-
-   --alle Kunden, die mit A beginnen
-   select * from customers
-   where 
-			companyname like 'A%'
-
---Welche Kunden enden mit y im Firmenname
-
-
-select * from customers
-where 
-	CompanyName like '%y'
-
-
-
---welche Kunden Kunden beginnen mit B und enden mit L
-
---0 ?
-
-select * from customers
-where 
-	CompanyName like 'B%L'
-
-
---suche alle Kunden , 
---die mit C beginnen und mit e enden und im Namen ein
---y haben
-
-
-select * from customers
-where 
-	CompanyName like 'C%y%e'
-
-
- --Alle Bestellungen zwischen 10 und 100
- -- inklusive
-
-
- --falsch
- select * from orders
- where freight >= 10 and <= 100
-
-
- select * from orders
- where freight >= 10 and freight <= 100
-
-
- --Alternative
-
- select * from orders
- where freight between 10 and 100
- --identisch mit: freight >= 10 and freight <= 100
-
-
--- > und < gehen auch mit Buchstaben oder DAtum
-
-
- select * from customers where customerid < 'D'
-
-
-
- --oder mit DAtum
-
- select * from orders where orderdate < '1.1.1998'
- order by orderdate desc
-
-
-
- --Spalten kombinieren:
- -- AND und OR
-
-
- --ich such e alle Kunden aus UK und USA
-
-
- select * from customers
- where country = 'UK' or country = 'USA'
-
-
- --suche in Orders alle Bestellungen,
---deren Frachtkosten < 100 sind 
---und der Kunde mit 'A' beginnt
-
-
-select * from orders
-where
-	freight < 100 AND customerid like 'A%'
-
-
-
---Alle Bestellungen mit
---frachtkosten < 50 
---und customerid soll ein U enthalten 
---oder das Shipcountry = UK'
-
- --immer Klammer setzen
-select * from orders
-where
-	freight < 50
-	AND
-	(Customerid like '%U%'  
-	OR
-	SHIPCOUNTRY = 'UK' )
-
-
-
-
-
-
-
-
-select * from orders
-where
-	SHIPCOUNTRY = 'UK'
-	OR
-	freight < 50
-	AND
-	Customerid like '%U%'
-
-	--SQL bindet das AND immer vorrangig
-	
-
-  --Wir brauchen alle Kunden
---aus UK, USA, Italy und Germany
-
-
---Customers (country)
-
-
-select * from customers
-where
-	country = 'UK'		OR
-	country = 'USA'		OR 
-	COUNTRY = 'Italy'	OR 
-	Country = 'Germany'
-
-
---geht das nicht besser.. im Sinne von kürzer?
---mit IN
-
-select * from customers
-where
-	country in  ('UK','USA','Italy','Germany')
-
-
-
-select * from  [dbo].[Summary of Sales by Quarter]
+-- ------------------------------------------------------------
+-- Weitere Beispiele: Filterbedingungen
+-- ------------------------------------------------------------
+-- WHERE filtert Zeilen vor der weiteren Verarbeitung.
+-- Häufige Operatoren: =, <, >, >=, <=, <>, BETWEEN, IN und LIKE.
+-- LIKE unterstützt Wildcards: % für beliebig viele Zeichen,
+-- _ für genau ein Zeichen und [...] für eine Zeichenklasse.
+--
+-- Das folgende Fragment ist eine absichtlich unvollständige Vorlage:
+-- SELECT *
+-- FROM dbo.Orders
+-- WHERE ...
+-- ORDER BY ...;
+
+-- Indizes können Filterabfragen beschleunigen; den Ausführungsplan
+-- verwenden, um die tatsächliche Abfrageleistung zu prüfen.
+
+SELECT *
+FROM dbo.Orders
+WHERE Freight < 10;
+GO
+
+-- Bestellungen mit Frachtkosten von mindestens 500.
+SELECT *
+FROM dbo.Orders
+WHERE Freight >= 500;
+GO
+
+-- Ungleich kann mit <> oder != geschrieben werden.
+SELECT *
+FROM dbo.Orders
+WHERE Freight <> 500;
+GO
+
+-- Alle Kunden, deren Firmenname mit A beginnt.
+SELECT *
+FROM dbo.Customers
+WHERE CompanyName LIKE 'A%';
+GO
+
+-- Firmennamen, die mit y enden.
+SELECT *
+FROM dbo.Customers
+WHERE CompanyName LIKE '%y';
+GO
+
+-- Firmennamen, die mit B beginnen und mit L enden.
+SELECT *
+FROM dbo.Customers
+WHERE CompanyName LIKE 'B%L';
+GO
+
+-- Firmennamen, die mit C beginnen, y enthalten und mit e enden.
+SELECT *
+FROM dbo.Customers
+WHERE CompanyName LIKE 'C%y%e';
+GO
+
+-- Falsch: jeder Vergleich benötigt links und rechts einen Ausdruck.
+-- SELECT *
+-- FROM dbo.Orders
+-- WHERE Freight >= 10 AND <= 100;
+
+-- Korrekt: beide Grenzen ausdrücklich prüfen.
+SELECT *
+FROM dbo.Orders
+WHERE Freight >= 10
+  AND Freight <= 100;
+GO
+
+-- BETWEEN schließt beide Grenzwerte ein.
+SELECT *
+FROM dbo.Orders
+WHERE Freight BETWEEN 10 AND 100;
+GO
+
+-- Vergleichsoperatoren funktionieren auch mit Zeichenfolgen und Datumswerten.
+SELECT *
+FROM dbo.Customers
+WHERE CustomerID < 'D';
+GO
+
+SELECT *
+FROM dbo.Orders
+WHERE OrderDate < CONVERT(date, '01.01.1998', 104)
+ORDER BY OrderDate DESC;
+GO
+
+-- Bedingungen mit AND und OR kombinieren.
+SELECT *
+FROM dbo.Customers
+WHERE Country = 'UK'
+   OR Country = 'USA';
+GO
+
+-- Bestellungen mit Frachtkosten unter 100 und einem Kundencode mit A.
+SELECT *
+FROM dbo.Orders
+WHERE Freight < 100
+  AND CustomerID LIKE 'A%';
+GO
+
+-- Klammern machen die gewünschte Verknüpfung ausdrücklich sichtbar.
+SELECT *
+FROM dbo.Orders
+WHERE Freight < 50
+  AND
+  (
+      CustomerID LIKE '%U%'
+      OR ShipCountry = 'UK'
+  );
+GO
+
+-- Ohne Klammern bindet AND stärker als OR.
+SELECT *
+FROM dbo.Orders
+WHERE ShipCountry = 'UK'
+   OR Freight < 50
+  AND CustomerID LIKE '%U%';
+GO
+
+-- IN ist eine kompakte Alternative zu mehreren OR-Vergleichen.
+SELECT *
+FROM dbo.Customers
+WHERE Country IN ('UK', 'USA', 'Italy', 'Germany');
+GO
+
+SELECT *
+FROM dbo.[Summary of Sales by Quarter];
+GO
 
 
 

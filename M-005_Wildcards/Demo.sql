@@ -59,134 +59,70 @@ FROM dbo.Customers
 WHERE CompanyName LIKE '[A-C]%';
 GO
 
---  Wir brauchen alle Kunden
--- aus einem Land das mit U beginnt oder 
--- mit i beginnt oder mit G beginnt
+-- ------------------------------------------------------------
+-- Weitere Beispiele: Zeichenmuster
+-- ------------------------------------------------------------
+-- IN prüft vollständige Werte und interpretiert keine Wildcards.
+-- Für Präfixe mit Wildcards muss LIKE verwendet werden.
+SELECT *
+FROM dbo.Customers
+WHERE Country LIKE 'U%'
+   OR Country LIKE 'I%'
+   OR Country LIKE 'G%';
+GO
 
- 
-select * from customers
-where
-	country in  ('U%','I%','G%')
-	--nix, weil das = keine Wildcards kennt
+-- [uig] bezeichnet genau ein Zeichen aus dieser Zeichenmenge.
+SELECT *
+FROM dbo.Customers
+WHERE Country LIKE '[UIG]%';
+GO
 
- --muss man so schreiben
+-- Prozentzeichen als literales Zeichen suchen: [%].
+SELECT *
+FROM dbo.Customers
+WHERE CompanyName LIKE '%[%]%';
+GO
 
-select * from customers
-where
-	country like 'U%'		OR
-	COUNTRY like 'I%'	OR 
-	Country like 'G%'
+-- Ein literales Apostroph wird in einer Zeichenfolge verdoppelt.
+SELECT *
+FROM dbo.Customers
+WHERE CompanyName LIKE '%''%';
+GO
 
+-- Zeichenklassen können einzelne Zeichen oder Bereiche beschreiben:
+-- [0-5] steht für eine Ziffer von 0 bis 5.
+-- [a-e] steht für einen Buchstaben von a bis e.
+-- Unterstrich steht für genau ein beliebiges Zeichen.
+SELECT *
+FROM dbo.Customers
+WHERE CompanyName LIKE '%A__';
+GO
 
---welche Companyname gibts, 
---in denen ein % enthalten ist
+-- Beispiel einer PIN-Spalte, die als Zeichenfolge gespeichert ist.
+-- Bei einer Zahlenspalte gingen führende Nullen verloren.
+-- Die folgende Tabelle "Kunde" ist ein Unterrichtsbeispiel und muss
+-- in der verwendeten Datenbank vorhanden sein.
+SELECT *
+FROM dbo.Kunde
+WHERE PIN NOT LIKE '[0-9][0-9][0-9][0-9]';
+GO
 
+-- Soundex ordnet ähnlich klingenden Namen phonetische Codes zu.
+SELECT
+    SOUNDEX('Meier') AS Meier,
+    SOUNDEX('Maier') AS Maier,
+    SOUNDEX('Mayr') AS Mayr;
+GO
 
-select * from customers
-where companyname like '%'
+-- Zeichenbereiche lassen sich im SQL-Server-Muster kombinieren.
+SELECT *
+FROM dbo.Customers
+WHERE CompanyName LIKE '[a-ds-u]%[yz]%n_[klmo]';
+GO
 
---Produkt-Preis
---Order Details
--- []
-
- --suche nach Prozent
-select * from customers
-where companyname like '%[%]%'
-
-
-
---Firma:  La maison d'Asie
-
-
---Suche alle Firmen, die im Namen ein ' haben
-
- -- #Escape
- select * from customers
-where companyname like '%''%'
-
-
- --Eckige Klammern stehen für 1 Zeichen, können aber Bereiche abdecken
- --[0-5] steht für 0,1,2,3,4,5
- --[a-e] steht für a,b,c,d,e
-
- --das geht auch kürzer
-
- select * from customers
-where
-	country like 'U%'		OR
-	COUNTRY like 'I%'	OR 
-	Country like 'G%'
-
-   select * from customers
-where
-	country like '[uig]%'
-order by 1
-
---[a-c|r-z]	 --die Pipe steht für oder
-
---Was, wenn eine bestimmte Position unbekannt ist
-
--- 0153-234?6?8
---der _ steht für genau ein unbekanntes Zeichen
-
-
---Suche alle Kunden, derern Firmename 
---deren drittletzter Buchstabe ein A ist
-
-
-select * from customers
-where
-	companyname like '%A__'
-
----1234 --> ws30
-
-
--Tabelle mit Spalte PIN
-
---Kunde  (Spalte PIN)
-
-select * from kunde 
-	where PIN >= 1000 and PIN <= 9999
-
-	--geht nicht wg zB 0001
-
-
---immer 4 Stellen
-
---[0-9][0-9][0-9][0-9]
-
-
-select * from kunde 
-	where PIN not like 	 '[0-9][0-9][0-9][0-9]'
-
-
-
- --Suche nach 
-
- select * from kunden where 
- famname like 'Meyr'
-
-
- select soundex('Meier'), soundex('Maier') , soundex('Mayr')
-
-
-
-  --Suche nach Kunden, die
-  -- im Firmanname
-
-  --sie sollen mit Abcd beginnen  oder mit s bis u
-  --mit klmo enden
-  --dawzischen soll ein y oder z sein
-  --und der 3. letzter Buchstabe muss ein n sein
-
-
-  select * from customers
-  where 
-		companyname like '[a-d|s-u]%[yz]%n_[klmo]'
-
-
-    select * from customers
-  where 
-		companyname like '[a-d|s-u]%'
-		and
-		companyname like '%[yz]%n_[klmo]'
+-- Dasselbe Muster auf zwei Bedingungen verteilt.
+SELECT *
+FROM dbo.Customers
+WHERE CompanyName LIKE '[a-ds-u]%'
+  AND CompanyName LIKE '%[yz]%n_[klmo]';
+GO

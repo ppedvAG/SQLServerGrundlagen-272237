@@ -63,138 +63,162 @@ ORDER BY UnitPrice DESC, ProductName;
 GO
 
 
-/*
-Ergebnisse von Abfragen können noch weiter beeinflusst werden.
-Mit TOP und DISTINCT filtern zb Doppelte Datensätze aus dem Ergebnis heraus (DISTINCT)
-oder geben nur die ersten (TOP) Treffer aus.
+-- ------------------------------------------------------------
+-- Weitere Beispiele: DISTINCT und TOP
+-- ------------------------------------------------------------
+-- DISTINCT entfernt doppelte Zeilen der Ergebnismenge.
+-- Verwende es nicht unnötig, wenn die ausgewählten Werte bereits eindeutig
+-- sind, beispielsweise bei einer Primärschlüsselspalte.
+SELECT DISTINCT
+    City,
+    CustomerID
+FROM dbo.Customers;
+GO
 
-Der TOP kann noch weiter bestimmt werden durch die Anzahl n (TOP N) 
-oder durch eine Prozentangabe (TOP N PERCENT).
-Allerdings wäre das ERgebnis des TOP Befehls nicht vorhersehbar ohne ein ORDER BY, da die Reihenfolge
-der Datensätze nicht garantiert ist.
+-- TOP sollte mit einer fachlich passenden Sortierung kombiniert werden.
+SELECT TOP (1)
+    Freight
+FROM dbo.Orders
+ORDER BY Freight ASC;
+GO
 
-Manchmal kann es vorkommen, dass der letzte Wert, nachdem sortiert wurde einen weiteren übereinstimmende Wert danach besitzt. Um diesen "Überhang" darzustellen kann man die Klause WITH TIES verwenden (Biuldlich eine Krawatte). Dann werden alle Datensätze ausgegeben, die den gleichen Wert wie der letzte Datensatz haben.
+SELECT TOP (1)
+    Freight
+FROM dbo.Orders
+ORDER BY Freight DESC;
+GO
 
+SELECT TOP (13) *
+FROM dbo.Orders
+ORDER BY Freight;
+GO
 
-*/
+SELECT TOP (10) PERCENT *
+FROM dbo.Orders
+ORDER BY Freight;
+GO
 
+-- WITH TIES ergänzt alle Zeilen, deren Sortierwert dem letzten
+-- ausgewählten Sortierwert entspricht.
+SELECT TOP (13) WITH TIES
+    CustomerID,
+    Freight
+FROM dbo.Orders
+ORDER BY Freight;
+GO
 
---Distinct filter doppelte DAtensätze der Ergebnis
---TIPP:
--- erzwinge nie einen Distinct, wenn es keine doppelten Zeilen geben kann. 
--- zB. ID Werte
+-- ------------------------------------------------------------
+-- Weitere Beispiele: Mengenoperatoren
+-- ------------------------------------------------------------
+-- UNION entfernt doppelte Ergebniszeilen; UNION ALL behält sie bei.
+SELECT City
+FROM dbo.Customers
+UNION ALL
+SELECT City
+FROM dbo.Employees;
+GO
 
-
-select distinct city, customerid from customers
-
-
---DEMO
---Höchster und kleinster Frachtkostenwert
-
-
-select top 1
-	freight 
-from orders 
-order by freight asc   --0.02
-
-
-
-select top 1
-	freight 
-from orders 
-order by freight desc  --1007,64
-
-
-select top 13 * from orders order by freight
-
-select top 10 percent * from orders order by freight
-
-
-
---Firma = Wilde 13
---13 jähriges Jubläum
---13 Kreuzfahrten
---top 13 Kunden
-
----die top 13 Kunden gemessen an Frachkosten   aufsteigend
---Kunden und Frachtkosten
-
-select top 13 with ties customerid, freight  from orders order by freight
-
-
-select city from customers
-UNION ALL  --filter keine doppelten Zeilen
-select city from employees
-
-
-select 100
+SELECT 100
 UNION
-select 200
-UNION 
-select 300
-UNION	   --filter doppelte Ergebniszeilen
-select 100
-
-
-
-select customerid, companyname, city, country
-INTO CustomersEU
-from customers
-where
-	country in ('Italy', 'Ausstria', 'Germany', 'France')	  --25
-
-
-
- --UNION : alle Tabelle müssen selbe Spaltenzahl ausgeben
- --und Datentypen müssen kopatibel sein
-select customerid, companyname, city, country from customers
+SELECT 200
 UNION
-select customerid, companyname, city, country from customersEU
+SELECT 300
+UNION
+SELECT 100;
+GO
 
-select customerid, companyname,  country from customers
-UNION  ALL
-select customerid, companyname, country from customersEU
+-- Die SELECT-Listen eines Mengenoperators benötigen dieselbe Spaltenanzahl
+-- und kompatible Datentypen.
+-- Hinweis: SELECT INTO erstellt CustomersEU und kann daher nur einmal
+-- ausgeführt werden, solange die Tabelle nicht entfernt wurde.
+SELECT
+    CustomerID,
+    CompanyName,
+    City,
+    Country
+INTO dbo.CustomersEU
+FROM dbo.Customers
+WHERE Country IN ('Italy', 'Ausstria', 'Germany', 'France');
+GO
 
+SELECT
+    CustomerID,
+    CompanyName,
+    City,
+    Country
+FROM dbo.Customers
+UNION
+SELECT
+    CustomerID,
+    CompanyName,
+    City,
+    Country
+FROM dbo.CustomersEU;
+GO
 
---gibt es zwischen diesen beiden Tabelle identisch Datensätze
+SELECT
+    CustomerID,
+    CompanyName,
+    Country
+FROM dbo.Customers
+UNION ALL
+SELECT
+    CustomerID,
+    CompanyName,
+    Country
+FROM dbo.CustomersEU;
+GO
 
-select customerid, companyname, city, country from customers
+-- INTERSECT liefert gemeinsame Zeilen; EXCEPT liefert Zeilen,
+-- die nur in der ersten Abfrage vorkommen.
+SELECT
+    CustomerID,
+    CompanyName,
+    City,
+    Country
+FROM dbo.Customers
 INTERSECT
-select customerid, companyname, city, country from customersEU
+SELECT
+    CustomerID,
+    CompanyName,
+    City,
+    Country
+FROM dbo.CustomersEU;
+GO
 
-
-select  city from customers
+SELECT City
+FROM dbo.Customers
 INTERSECT
-select  city from customersEU
+SELECT City
+FROM dbo.CustomersEU;
+GO
 
+SELECT
+    CustomerID,
+    CompanyName,
+    City,
+    Country
+FROM dbo.CustomersEU
+EXCEPT
+SELECT
+    CustomerID,
+    CompanyName,
+    City,
+    Country
+FROM dbo.Customers;
+GO
 
-
---welche Datensätze komme in CustomerEU vor, aber nicht in Customers
-
-select  customerid, companyname, city, country from customersEU
-except
-select  customerid, companyname, city, country from 	  Customers
-
-
-
-select  customerid, companyname, city, country from Customers
-except
-select  customerid, companyname, city, country from 	  customersEU
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+SELECT
+    CustomerID,
+    CompanyName,
+    City,
+    Country
+FROM dbo.Customers
+EXCEPT
+SELECT
+    CustomerID,
+    CompanyName,
+    City,
+    Country
+FROM dbo.CustomersEU;
+GO

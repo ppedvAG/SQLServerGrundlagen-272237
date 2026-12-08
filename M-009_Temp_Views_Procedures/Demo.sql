@@ -93,3 +93,84 @@ GO
 
 DROP PROCEDURE dbo.usp_Schulung_ProdukteAbPreis;
 GO
+
+
+-- ------------------------------------------------------------
+-- Weitere Beispiele: Views
+-- ------------------------------------------------------------
+-- Eine View speichert eine Abfragedefinition und kann wie eine Tabelle
+-- abgefragt werden. Sie kann komplexe Abfragen vereinfachen und den Zugriff
+-- auf ausgewählte Spalten beschränken.
+--
+-- Pseudocode (kein ausführbares SQL):
+-- SELECT *
+-- FROM (SELECT Spalten FROM Tabelle) AS Abfrage;
+
+CREATE OR ALTER VIEW dbo.vVerkauf
+AS
+SELECT
+    c.CustomerID,
+    c.CompanyName,
+    c.ContactName,
+    c.ContactTitle,
+    c.City,
+    c.Country,
+    o.EmployeeID,
+    o.OrderDate,
+    o.Freight,
+    o.ShipCity,
+    o.ShipCountry,
+    od.UnitPrice,
+    od.Quantity,
+    od.OrderID,
+    od.ProductID,
+    e.LastName,
+    e.FirstName,
+    p.ProductName,
+    p.UnitsInStock,
+    od.UnitPrice * od.Quantity AS Possumme
+FROM dbo.Customers AS c
+INNER JOIN dbo.Orders AS o
+    ON c.CustomerID = o.CustomerID
+INNER JOIN dbo.Employees AS e
+    ON o.EmployeeID = e.EmployeeID
+INNER JOIN dbo.[Order Details] AS od
+    ON o.OrderID = od.OrderID
+INNER JOIN dbo.Products AS p
+    ON od.ProductID = p.ProductID;
+GO
+
+SELECT *
+FROM dbo.vVerkauf;
+GO
+
+SELECT *
+FROM dbo.vVerkauf;
+GO
+
+-- DISTINCT zeigt jedes Land einmal. Die View enthält Bestellpositionen,
+-- die Kundentabelle dagegen Kunden; die Anzahl der Zeilen unterscheidet sich.
+SELECT DISTINCT Country
+FROM dbo.vVerkauf;
+GO
+
+SELECT DISTINCT Country
+FROM dbo.Customers;
+GO
+
+SELECT
+    CompanyName,
+    ProductName
+FROM dbo.vVerkauf;
+GO
+
+-- Eine bestehende View kann mit CREATE OR ALTER aktualisiert werden.
+-- Pseudocode (Platzhalter, kein ausführbares SQL):
+-- CREATE OR ALTER VIEW dbo.vBeispiel
+-- AS
+-- SELECT Spalten
+-- FROM dbo.Tabelle;
+
+-- View entfernen, wenn sie nicht mehr benötigt wird:
+-- DROP VIEW dbo.vVerkauf;
+
