@@ -161,7 +161,9 @@ GO
 
 -- Variante B: Mit STUFF direkt die letzten drei Zeichen ersetzen.
 DECLARE @Telefon varchar(30) = '08677-9889454';
-SELECT STUFF(@Telefon, LEN(@Telefon) - 2, 3, 'xxx') AS MaskiertMitStuff;
+
+SELECT
+    STUFF(@Telefon, LEN(@Telefon) - 2, 3, 'xxx') AS MaskiertMitStuff;
 GO
 
 -- Für Unicode-Texte LEN statt DATALENGTH zur Positionsberechnung nutzen,

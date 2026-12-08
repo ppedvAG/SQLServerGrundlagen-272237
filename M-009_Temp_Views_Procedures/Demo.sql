@@ -48,6 +48,7 @@ GO
 -- CREATE OR ALTER macht die Demo wiederholbar; danach wird die View entfernt.
 -- Typischer Stolperstein:
 -- CREATE VIEW muss in SQL Server am Anfang eines Batches stehen.
+-- Ein vorhandenes Objekt gleichen Namens wird verändert und anschließend gelöscht.
 -- Lernpunkt: GO trennt die CREATE-VIEW-Anweisung
 -- in einen eigenen Batch.
 CREATE OR ALTER VIEW dbo.vw_Schulung_Produkte
@@ -74,6 +75,7 @@ GO
 -- Der Aufruf mit 50 zeigt Produkte ab diesem Preis.
 -- Typischer Stolperstein:
 -- Datentyp und Länge eines Parameters sollten zur gefilterten Spalte passen.
+-- Eine vorhandene Prozedur gleichen Namens wird verändert und anschließend gelöscht.
 -- Lernpunkt: Parameter machen die Abfrage wiederverwendbar.
 CREATE OR ALTER PROCEDURE dbo.usp_Schulung_ProdukteAbPreis
     @Mindestpreis money
@@ -81,7 +83,9 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    SELECT ProductName, UnitPrice
+    SELECT
+        ProductName,
+        UnitPrice
     FROM dbo.Products
     WHERE UnitPrice >= @Mindestpreis;
 END;

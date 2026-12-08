@@ -41,7 +41,8 @@ GO
 -- Typischer Stolperstein:
 -- Zusätzliche Spalten können scheinbare Dubletten wieder sichtbar machen.
 -- Lernpunkt: DISTINCT entfernt Dubletten.
-SELECT DISTINCT Country
+SELECT DISTINCT
+    Country
 FROM dbo.Customers
 ORDER BY Country;
 GO
