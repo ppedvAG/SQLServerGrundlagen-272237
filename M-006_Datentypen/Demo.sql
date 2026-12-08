@@ -35,7 +35,8 @@ GO
 -- ------------------------------------------------------------
 -- Demo 2: TRY_CONVERT
 -- Ziel und Ablauf:
--- TRY_CONVERT liefert bei einer nicht möglichen Konvertierung NULL statt eines Fehlers.
+-- TRY_CONVERT liefert bei ungültigen Werten NULL, sofern die angeforderte
+-- Konvertierung zwischen Quell- und Zieltyp unterstützt wird.
 -- Erwartetes Ergebnis:
 -- 123 wird zu 123; abc ergibt NULL.
 -- Typischer Stolperstein:

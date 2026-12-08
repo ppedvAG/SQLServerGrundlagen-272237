@@ -24,7 +24,8 @@ GO
 -- Erwartetes Ergebnis:
 -- Im Ergebnis wird genau eine Zeile mit Northwind erwartet.
 -- Typischer Stolperstein:
--- Wird USE Northwind nicht ausgeführt, laufen unqualifizierte Objektnamen möglicherweise gegen die falsche Datenbank.
+-- Wird USE Northwind nicht ausgeführt, laufen unqualifizierte
+-- Objektnamen möglicherweise gegen die falsche Datenbank.
 -- Lernpunkt: DB_NAME zeigt den aktuellen Datenbankkontext.
 SELECT DB_NAME() AS AktuelleDatenbank;
 GO
@@ -32,7 +33,8 @@ GO
 -- ------------------------------------------------------------
 -- Demo 2: Serverinformationen
 -- Ziel und Ablauf:
--- @@SERVERNAME liefert den registrierten Servernamen; @@VERSION beschreibt Produkt, Edition und Build.
+-- @@SERVERNAME liefert den registrierten Servernamen.
+-- @@VERSION beschreibt Produkt, Edition und Build.
 -- Erwartetes Ergebnis:
 -- Beide Werte eignen sich zur Dokumentation und Fehlersuche.
 -- Typischer Stolperstein:
