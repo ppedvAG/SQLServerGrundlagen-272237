@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SqlWorkbenchSqlProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="16 - Wiederholung">
+  <Items>
+    <LogicalFolder Name="Connections" Type="2" />
+    <LogicalFolder Name="Queries" Type="0">
+      <Items>
+        <FileNode Name="_01_Wiederholung.sql">
+          <FullPath>_01_Wiederholung.sql</FullPath>
+        </FileNode>
+        <FileNode Name="02_Wiederholung.sql">
+          <FullPath>02_Wiederholung.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Miscellaneous" Type="3" />
+  </Items>
+</SqlWorkbenchSqlProject>

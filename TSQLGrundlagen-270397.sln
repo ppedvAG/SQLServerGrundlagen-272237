@@ -1,0 +1,72 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# SQL Server Management Studio Version 22
+VisualStudioVersion = 18.12.12412.261 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "01 - SSMS-Tipps", "01 - SSMS-Tipps\01 - SSMS-Tipps.ssmssqlproj", "{67AE9D1D-2393-4E88-A8AF-CB08E3AFB0C0}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "02 - Einfache SELECT-Abfragen", "02 - Einfache SELECT-Abfragen\02 - Einfache SELECT-Abfragen.ssmssqlproj", "{0DA272CA-9B06-4673-B346-4CE42F51373E}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "03 - Zeilen filtern mit WHERE", "03 - Zeilen filtern mit WHERE\03 - Zeilen filtern mit WHERE.ssmssqlproj", "{D4185170-9EDD-41E1-8E5B-5421355AECED}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "04 - Tabellen mit JOIN verknüpfen", "04 - Tabellen mit JOIN verknüpfen\04 - Tabellen mit JOIN verknüpfen.ssmssqlproj", "{A6EF8F1A-824B-498B-9A7A-C54F88DC11FE}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "05 - Mengenoperatoren", "05 - Mengenoperatoren\05 - Mengenoperatoren.ssmssqlproj", "{91BD0440-081C-4188-94FF-3DF56AFFD3E2}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "06 - Systemfunktionen", "06 - Systemfunktionen\06 - Systemfunktionen.ssmssqlproj", "{80F0EF3D-24F2-47FF-AAA2-F024AE68EF53}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "07 - TOP und DISTINCT", "07 - TOP und DISTINCT\07 - TOP und DISTINCT.ssmssqlproj", "{0413B150-AD33-4204-BA74-E57A19BF9E99}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "08 - Temporäre Tabellen", "08 - Temporäre Tabellen\08 - Temporäre Tabellen.ssmssqlproj", "{3EF278FE-BDBE-4071-ABA2-861649B282FE}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "09 - Sichten", "09 - Sichten\09 - Sichten.ssmssqlproj", "{CE8BCB56-F387-4CD0-A9C2-DE509A89AAF6}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "0A - Datentypen", "0A - Datentypen\0A - Datentypen.ssmssqlproj", "{38A63DD9-E40D-47D3-B56D-CDB92F950898}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "10 - Aggregate und Gruppierung", "10 - Aggregate und Gruppierung\10 - Aggregate und Gruppierung.ssmssqlproj", "{33BEA616-B122-46E7-83BA-A33B3FF37B25}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "11 - Variablen und Batches", "11 - Variablen und Batches\11 - Variablen und Batches.ssmssqlproj", "{A9DD361D-BAFF-4AD3-A7E7-C828595BD11B}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "12 - Gespeicherte Prozeduren", "12 - Gespeicherte Prozeduren\12 - Gespeicherte Prozeduren.ssmssqlproj", "{903B8EF4-94F8-4E95-B086-F2246080A8EB}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "13 - Common Table Expressions", "13 - Common Table Expressions\13 - Common Table Expressions.ssmssqlproj", "{ED7AF9BD-E5D6-4914-897D-1CEA99B72506}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "14 - Kontrollfluss und CASE", "14 - Kontrollfluss und CASE\14 - Kontrollfluss und CASE.ssmssqlproj", "{A9612659-633D-438C-BBA3-65948FCEAA76}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "15 - Benutzerdefinierte Funktionen", "15 - Benutzerdefinierte Funktionen\15 - Benutzerdefinierte Funktionen.ssmssqlproj", "{979BB3A7-9465-4889-8F83-683FEAA967CA}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "16 - Wiederholung", "16 - Wiederholung\16 - Wiederholung.ssmssqlproj", "{B9D3EAFF-B5E7-42C2-B9D8-B1909F4B21EE}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "17 - Skripte ohne Thementitel", "17 - Skripte ohne Thementitel\17 - Skripte ohne Thementitel.ssmssqlproj", "{56042678-7726-45BD-8768-18311A19C855}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Default|Default = Default|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{67AE9D1D-2393-4E88-A8AF-CB08E3AFB0C0}.Default|Default.ActiveCfg = Default
+		{0DA272CA-9B06-4673-B346-4CE42F51373E}.Default|Default.ActiveCfg = Default
+		{D4185170-9EDD-41E1-8E5B-5421355AECED}.Default|Default.ActiveCfg = Default
+		{A6EF8F1A-824B-498B-9A7A-C54F88DC11FE}.Default|Default.ActiveCfg = Default
+		{91BD0440-081C-4188-94FF-3DF56AFFD3E2}.Default|Default.ActiveCfg = Default
+		{80F0EF3D-24F2-47FF-AAA2-F024AE68EF53}.Default|Default.ActiveCfg = Default
+		{0413B150-AD33-4204-BA74-E57A19BF9E99}.Default|Default.ActiveCfg = Default
+		{3EF278FE-BDBE-4071-ABA2-861649B282FE}.Default|Default.ActiveCfg = Default
+		{CE8BCB56-F387-4CD0-A9C2-DE509A89AAF6}.Default|Default.ActiveCfg = Default
+		{38A63DD9-E40D-47D3-B56D-CDB92F950898}.Default|Default.ActiveCfg = Default
+		{33BEA616-B122-46E7-83BA-A33B3FF37B25}.Default|Default.ActiveCfg = Default
+		{A9DD361D-BAFF-4AD3-A7E7-C828595BD11B}.Default|Default.ActiveCfg = Default
+		{903B8EF4-94F8-4E95-B086-F2246080A8EB}.Default|Default.ActiveCfg = Default
+		{ED7AF9BD-E5D6-4914-897D-1CEA99B72506}.Default|Default.ActiveCfg = Default
+		{A9612659-633D-438C-BBA3-65948FCEAA76}.Default|Default.ActiveCfg = Default
+		{979BB3A7-9465-4889-8F83-683FEAA967CA}.Default|Default.ActiveCfg = Default
+		{B9D3EAFF-B5E7-42C2-B9D8-B1909F4B21EE}.Default|Default.ActiveCfg = Default
+		{56042678-7726-45BD-8768-18311A19C855}.Default|Default.ActiveCfg = Default
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D219FF74-04F1-49D0-A264-9CFCA88E248B}
+	EndGlobalSection
+EndGlobal
